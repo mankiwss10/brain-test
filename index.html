@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 인생의 조종자 팩폭 진단기</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#0d0d0f;color:#f4f4f6;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:18px}
+.box{width:100%;max-width:460px;background:#16161a;border:1px solid #2a2a32;border-radius:18px;padding:24px 20px}
+.tag{display:inline-block;background:#262630;color:#a78bfa;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:12px}
+h1{font-size:22px;line-height:1.4;margin-bottom:12px}
+p{font-size:14px;line-height:1.6;color:#a1a1aa;margin-bottom:22px}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;display:block;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.p{background:#7c3aed;color:#fff}
+.c{background:#222228;color:#e4e4e7;border:1px solid #32323c;text-align:left;font-weight:500;line-height:1.4}
+.c.on{background:#2a223d;border-color:#7c3aed;color:#fff}
+.s{background:#27272f;color:#fff;border:1px solid #3f3f4a}
+.pay{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;margin-top:14px}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav .btn{flex:1;margin-bottom:0;padding:12px 8px;font-size:14px}
+.bar-w{width:100%;height:6px;background:#262630;border-radius:99px;margin-bottom:16px}
+.bar{height:100%;width:0;background:#7c3aed}
+.card{background:#1e1e24;border-left:3px solid #7c3aed;padding:14px;border-radius:8px;margin-bottom:14px;font-size:14px;line-height:1.6}
+.warn{border-left-color:#ef4444}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="s1">
+    <span class="tag">30초 무의식 팩폭 진단</span>
+    <h1>지금 당신의 인생을 조종하는<br>‘진짜 범인’은 누구인가?</h1>
+    <p>남들 따라 죽어라 뛰는데 왜 내 통장과 인생은 제자리일까요? 당신의 뇌와 시간을 몰래 조종하는 꼭두각시 유형을 30초 만에 팩폭해 드립니다.</p>
+    <button type="button" class="btn p" onclick="go()">내 뇌의 조종자 진단하기 →</button>
+  </div>
+  <div id="s2" class="hide">
+    <div class="bar-w"><div id="bar" class="bar"></div></div>
+    <div id="qn" style="font-size:13px;color:#a78bfa;font-weight:700;margin-bottom:8px"></div>
+    <div id="qt" style="font-size:18px;font-weight:700;line-height:1.45;margin-bottom:18px"></div>
+    <div id="ch"></div>
+    <div class="nav">
+      <button type="button" class="btn s" onclick="home()">처음</button>
+      <button type="button" id="prv" class="btn s" onclick="prev()">이전</button>
+      <button type="button" id="nxt" class="btn p" onclick="next()">다음</button>
+    </div>
+  </div>
+  <div id="s3" class="hide">
+    <span class="tag">진단 완료 · 팩폭 리포트</span>
+    <div id="rt" style="font-size:24px;font-weight:800;color:#fbbf24;margin:8px 0 14px"></div>
+    <div id="rd" class="card"></div>
+    <div id="rp" class="card warn"></div>
+    <a href="https://litt.ly/mankiwss10/sale/cR07o31" target="_blank" class="btn pay">🔒 내 유형 뇌 잠금 해제 처방전 보기 →</a>
+    <button type="button" class="btn s" onclick="cp()">📋 내 팩폭 결과 복사해 공유하기</button>
+    <button type="button" class="btn c" style="text-align:center" onclick="location.reload()">다시 테스트하기</button>
+  </div>
+</div>
+<script>
+const Q=[
+{q:"눈 뜨자마자 가장 먼저 하는 행동은?",a:[["무의식적으로 스마트폰부터 켠다","z"],["할 일과 걱정부터 계산한다","c"],["어제 기분이나 남 눈치가 떠오른다","e"],["오늘 실험할 호기심을 떠올린다","a"]]},
+{q:"남들이 다 열광하는 트렌드나 재테크를 볼 때?",a:[["뒤처질까 봐 불안해서 따라 한다","z"],["따지고 고민하느라 몇 달을 보낸다","c"],["남과 비교돼서 괜히 우울해진다","e"],["껍질을 벗기고 나만의 규칙으로 비튼다","a"]]},
+{q:"당신에게 ‘돈’이란 어떤 느낌인가?",a:[["남들만큼 살려고 억지로 버는 것","z"],["불안해서 쓰지도 못하고 쌓아두는 숫자","c"],["있으면 좋고 없으면 자존심 상하는 것","e"],["내 호기심을 테스트하는 ‘궁금비용’","a"]]},
+{q:"책이나 영상을 볼 때 진짜 속마음은?",a:[["남들이 보니까 의무감으로 본다","z"],["정답을 외우려고 밑줄 치며 분석한다","c"],["잠깐 위로받고 똑같은 일상을 반복한다","e"],["긴 설명은 버리고 한 줄 질문만 낚아챈다","a"]]},
+{q:"하고 싶은 일이 생겼을 때 반응 속도는?",a:[["바쁘다는 핑계로 미루다 까먹는다","z"],["완벽한 계획이 설 때까지 시작 못 한다","c"],["남 눈치 보느라 포기한다","e"],["방법을 몰라도 무작정 부딪혀 본다","a"]]},
+{q:"하루 24시간 중 온전히 내 의지대로 쓰는 시간은?",a:[["거의 없다. 회사·알고리즘대로 흐른다","z"],["쉴 때도 생산적이어야 한다는 강박이 있다","c"],["스트레스 풀려고 먹고 자느라 다 날린다","e"],["남의 24시간 공식을 깨고 한 곳에 몰입한다","a"]]},
+{q:"누군가 내 단점을 찌르는 뼈아픈 말을 했을 때?",a:[["무덤덤하게 흘려듣고 원래 그런가 보다 한다","z"],["속으로 반박 논리를 밤새 시뮬레이션한다","c"],["자존심이 상해서 며칠간 분노한다","e"],["그 상처를 연료 삼아 판을 뒤집는다","a"]]},
+{q:"‘성실함’이란 단어에 대한 생각은?",a:[["시키는 대로 매일 출근하고 버티는 미덕","z"],["결과가 없어도 엉덩이 붙이고 참는 능력","c"],["착한 사람 소리 듣기 위한 수단","e"],["방향 없는 성실은 부지런한 좀비일 뿐이다","a"]]},
+{q:"당장 인생이 끝난다면 가장 후회될 점은?",a:[["내가 뭘 원했는지 질문조차 안 해본 것","z"],["재고 따지느라 판을 못 엎어본 것","c"],["남들 눈치만 보며 내 인생을 낭비한 것","e"],["후회 없다. 오늘이 마지막처럼 살았다","a"]]},
+{q:"이 테스트를 누른 진짜 이유는?",a:[["심심해서 무심코 눌렀다","z"],["객관적으로 분석해 효율적 답을 얻으려고","c"],["답답한 내 마음을 알아줬으면 해서","e"],["이 테스트가 뇌를 건드리는 구조가 궁금해서","a"]]}
+];
+const R={
+z:{t:"🧟 이유 없이 걷는 좀비형",d:"당신은 스스로 사는 게 아니라 사회와 알고리즘이 입력해 둔 기본값대로 ‘걷고 또 걷는’ 자동재생 상태입니다.",p:"⚠️ 팩폭 경고: 방향 없는 성실함은 가장 위험한 함정입니다. 이대로 5년이 지나면 남 좋은 일만 시킨 허무한 껍데기만 남습니다."},
+c:{t:"⚙️ 생각만 하는 톱니바퀴형",d:"손해 보기 싫어서 머릿속으로만 수만 번 계산기를 두드리다 실행 타이밍을 다 놓치는 과잉 이성 상태입니다.",p:"⚠️ 팩폭 경고: 완벽한 정답을 찾으려는 강박 때문에 돈과 기회를 눈앞에서 매번 놓치고 있습니다."},
+e:{t:"🎭 감정과 눈치의 노예형",d:"타인의 시선과 순간의 기분에 100% 조종당하며 비교 불안 때문에 쓸데없는 곳에 돈과 감정을 탕진하는 상태입니다.",p:"⚠️ 팩폭 경고: 당신 인생에 1원도 안 보태줄 남들 눈치를 보느라 당신만의 고유한 무기를 썩히고 있습니다."},
+a:{t:"⚡ 깨어난 프레임 설계자형 (상위 1%)",d:"세상이 씌워놓은 단어와 규칙의 껍질을 꿰뚫어 보는 직관적 해체주의자입니다. 남들이 트랙을 달릴 때 판을 새로 짜는 사람입니다.",p:"⚠️ 팩폭 경고: 번뜩이는 직관이 너무 많아 현실의 수익 파이프라인으로 끝까지 연결하기 전에 스스로 질려버리는 함정만 조심하세요."}
+};
+let idx=0,ans=Array(Q.length).fill(null),win="z";
+function go(){
+  idx=0;ans=Array(Q.length).fill(null);
+  document.getElementById("s1").classList.add("hide");
+  document.getElementById("s3").classList.add("hide");
+  document.getElementById("s2").classList.remove("hide");
+  show();
+}
+function home(){
+  idx=0;ans=Array(Q.length).fill(null);
+  document.getElementById("s2").classList.add("hide");
+  document.getElementById("s3").classList.add("hide");
+  document.getElementById("s1").classList.remove("hide");
+}
+function prev(){
+  if(idx>0){idx--;show();}
+}
+function next(){
+  if(ans[idx]===null)return;
+  if(idx<Q.length-1){idx++;show();}
+  else end();
+}
+function show(){
+  document.getElementById("bar").style.width=((idx+1)/Q.length*100)+"%";
+  document.getElementById("qn").innerText="Q"+(idx+1)+" / "+Q.length;
+  document.getElementById("qt").innerText=Q[idx].q;
+  const d=document.getElementById("ch");d.innerHTML="";
+  Q[idx].a.forEach((x,ci)=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="btn c"+(ans[idx]===ci?" on":"");
+    b.innerText=x[0];
+    b.onclick=()=>{
+      ans[idx]=ci;
+      Array.from(d.children).forEach((el,i)=>el.classList.toggle("on",i===ci));
+      document.getElementById("nxt").disabled=false;
+    };
+    d.appendChild(b);
+  });
+  document.getElementById("prv").disabled=idx===0;
+  document.getElementById("nxt").disabled=ans[idx]===null;
+}
+function end(){
+  const sc={z:0,c:0,e:0,a:0};
+  ans.forEach((ci,qi)=>{if(ci!==null)sc[Q[qi].a[ci][1]]++;});
+  document.getElementById("s2").classList.add("hide");
+  document.getElementById("s3").classList.remove("hide");
+  win=Object.keys(sc).reduce((x,y)=>sc[x]>=sc[y]?x:y);
+  document.getElementById("rt").innerText=R[win].t;
+  document.getElementById("rd").innerText=R[win].d;
+  document.getElementById("rp").innerText=R[win].p;
+}
+function cp(){
+  const t="[내 인생의 조종자 팩폭 진단]\n나는 '"+R[win].t+"'!\n"+R[win].p+"\n\n너도 30초 만에 진단해 봐 👉 "+location.href;
+  navigator.clipboard.writeText(t).then(()=>alert("결과가 복사되었습니다! 카톡이나 스레드에 붙여넣기 하세요."));
+}
+</script>
+</body>
+</html>
